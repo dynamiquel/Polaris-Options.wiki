@@ -1,7 +1,7 @@
 # Introduction
 TryGetValue is a method within the OptionsManager class that takes a Key as a parameter. If an object can be found with the specified key, then true is returned and the object is passed as an out parameter.
 
-This method is very similar to the GetValue method, except you are notified if no object exists within the speicifed Key.
+This method is very similar to the GetValue method, except you are notified if no object exists within the specified Key.
 
 # How to use
 There are 3 variations of the TryGetValue method.
