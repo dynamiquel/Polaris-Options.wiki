@@ -21,6 +21,8 @@ This method does the exact same as the previous method, except, if no value is f
 ## 3. T GetValue<T>(string key)
 This method takes a Key as a parameter as well as a type. If the object found in the Key is the same type (or can be casted to that type), then the object will be returned. Else, a default object based on the given type will be returned.
 
+Assuming the "Master Volume" value is equal to 0.5f.
+
 `float value = OptionsManager.GetValue<float>("Master Volume"); // Valid`
 
 `double doubleValue = OptionsManager.GetValue<double>("Master Volume"); // Valid`
