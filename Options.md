@@ -235,3 +235,21 @@ Like **[Unity PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.
 Currently, there is still **no** encryption support.
 
 We recommend you to use **[BinaryFormatter](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.formatters.binary.binaryformatter?redirectedfrom=MSDN&view=netcore-3.1)** to save data that you don't wish the user to edit, such as save game progress.
+
+## What type of data should be saved in Options?
+Options is designed to save **user options**, but can be technically be used to store other types of data (it's just that there's probably better ways to save other other types of data).
+
+Generally speaking, if you can change it through the 'Options' or 'Settings' menu in a video game, then it should be saved with Options.
+
+Below is a list of things that Options was designed for:
+* Video options
+* Audio options
+* Chat options
+* Network options
+* Keybinds
+* HUD options
+* Input/control options
+* Accessibility options
+* Language
+* First or last time logged in
+* Most recently played game version
