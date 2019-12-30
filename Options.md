@@ -146,7 +146,7 @@ You can just get the dictionary directly and then convert it to a Unity.Vector3:
 
 ```
 var v3Dict = OptionsManager.GetValue("Vector3Example")
-Vector3 v3 = new Vector3(v3Dict[X], v3Dict[Y], v3Dict[Z]);
+Vector3 v3 = new Vector3(v3Dict["X"], v3Dict["Y"], v3Dict["Z"]);
 ```
 
 Or even make your own Dictionary to Vector3 function.
@@ -155,7 +155,7 @@ Or even make your own Dictionary to Vector3 function.
 See SetValue.
 
 ## How do I get the value of an option?
-See GetValue or TryGetValue.
+See [GetValue](https://github.com/dynamiquel/Polaris/wiki/Options.OptionsManager.GetValue) or [TryGetValue](https://github.com/dynamiquel/Polaris/wiki/Options.OptionsManager.TryGetValue).
 
 ## How do I delete an option?
 See Delete.
