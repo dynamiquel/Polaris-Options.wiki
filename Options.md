@@ -219,3 +219,12 @@ If there are any issues, it should be trivial to fix as the only parts of the pr
 2. Debug outputs.
 
 By just changing the two things above, you could even make Options work with CryEngine.
+
+## How robust is it?
+I am yet to rigorously test the Options system so I cannot say for sure; it has passed all testing so far.
+
+## I think I can make improvements to the system.
+Feel free to contribute your changes.
+
+## Can I use this in my game?
+Of course you can, the Options system uses the MIT licence.
