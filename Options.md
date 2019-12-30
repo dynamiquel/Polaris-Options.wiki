@@ -1,11 +1,11 @@
 # Introduction
-Options is a subset of Polaris that allows developers to easily create, set and manage user options within their game.
+Options is a subset of Polaris that allows developers to easily **create**, **set** and **manage** user options within their game.
 
-It is designed to be a complete replacement for Unity PlayerPrefs that offers more features whiles being almost as easy to use.
+It is designed to be a complete replacement for **[Unity PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html)** that offers more features whiles being almost as easy to use.
 
-If you are coming from Unity PlayerPrefs, the syntax is very similar and you should feel at home. However, if you want to come out of your box, you can use Options to do much more (it just requires a bit of learning).
+If you are coming from **[Unity PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html)**, the syntax is very similar and you should feel at home. However, if you want to come out of your box, you can use Options to do **much more** (it just requires a bit of learning).
 
-Remember, this is designed for user options, therefore it's supposed to be super easy for the user to edit. Data is not serialised.
+Remember, this is designed for user options, therefore it's supposed to be super easy for the user to edit. **Data is not serialised.**
 
 ## Brief summary
 1. Option files are read and converted to dictionaries within the OptionsManager.
@@ -16,8 +16,8 @@ Remember, this is designed for user options, therefore it's supposed to be super
 ## OptionsManager
 The OptionsManager is the class that you will be using to use Polaris.Options and contains the following public methods.
 
-1. GetValue
-2. TryGetValue 
+1. [GetValue](https://github.com/dynamiquel/Polaris/wiki/Options.OptionsManager.GetValue)
+2. [TryGetValue](https://github.com/dynamiquel/Polaris/wiki/Options.OptionsManager.TryGetValue)
 3. SetValue
 4. Delete
 5. DeleteAll
@@ -27,11 +27,11 @@ The OptionsManager is the class that you will be using to use Polaris.Options an
 
 # FAQ
 ## How are the options saved?
-Options are split into Volumes (a Volume is essentially a file). By default, a main Volume is used and is located at 'Application.persistentDataPath/Options.yml'.
+Options are **split** into Volumes (a Volume is essentially a file). By default, a main Volume is used and is located at '[Application.persistentDataPath](https://docs.unity3d.com/2019.3/Documentation/ScriptReference/Application-persistentDataPath.html)/Options.yml'.
 
-When the OptionsManager.Save() method is called, every option is saved in their allocated Volume. If you are only using the default Volume, then all your options will be saved at: 'Application.persistentDataPath/Options.yml'.
+When the OptionsManager.Save() method is called, every option is saved in their allocated Volume. If you are only using the default Volume, then all your options will be saved at: '[Application.persistentDataPath](https://docs.unity3d.com/2019.3/Documentation/ScriptReference/Application-persistentDataPath.html)/Options.yml'.
 
-The file will be formatted as a YAML file as they are really easy to understand and edit, making it ideal for saving user options.
+The file will be formatted as a **YAML file** as they are really easy to understand and edit, making it ideal for saving user options.
 
 The format may look something like this:
 ```
@@ -45,17 +45,17 @@ Audio:
 ```
 
 ## How are the options structured?
-Options are structured in a way that allows them to be stored across different files and allows them to be infinitely nested.
+Options are structured in a way that allows them to be stored across **different files** and allows them to be **infinitely nested**.
 
 What this means is that you can have a file called 'VideoAudioOptions.yml' soley for Video and Audio options, as well as a file called 'Keybinds.yml' that is for user keybinds.
 
-Every file is converted to a Volume. The program will name the Volume as the filename without the extension, and store its file path so it can be saved later.
+Every file is converted to a Volume. The program will name the Volume as the **filename without the extension**, and store its **file path** so it can be saved later.
 
 For example, if we had a file located at 'Documents/GameName/VideoAudioOptions.yml', a Volume named 'VideoAudioOptions' will be created and will store the path 'Documents/GameName/VideoAudioOptions.yml'.
 
-By default, a main Volume named 'Options' will be located at 'Application.persistentDataPath/Options.yml'. If you intend only to use this main Volume, you don't need to worry about how Volumes work or how the program saves your options among different files.
+By default, a **main Volume** named 'Options' will be located at '[Application.persistentDataPath](https://docs.unity3d.com/2019.3/Documentation/ScriptReference/Application-persistentDataPath.html)/Options.yml'. If you intend only to use this main Volume, you don't need to worry about how Volumes work or how the program saves your options among different files.
 
-Volumes can contain the following known supported data types:
+Volumes can contain the following **known** supported data types:
 1. Booleans
 2. Integers
 3. Floats
@@ -76,7 +76,7 @@ Audio:
   Master Volume: 0.75
 ```
 
-But even better, the dictionaries also support dictionaries, so you can have infinite groupings.
+But even better, the **dictionaries also support dictionaries**, so you can have **infinite groupings**.
 ```
 Username: Polaris
 Developer Mode: false
@@ -94,7 +94,7 @@ Audio:
 You reference options using the 'Key' structure.
 
 At the most basic level, if you wanted to reference the 'Master Volume' option, you would use the following Key
-`"Master Volume"`. Just like how you would with Unity's PlayerPrefs.
+`"Master Volume"`. Just like how you would with **Unity's PlayerPrefs**.
 
 However, if you wish to reference an option that is inside a dictionary/group, you will need to reference the dictionary key as well as the option key, using the `:` symbol as a seperator.
 
@@ -108,26 +108,27 @@ Now, if you were to use multiple Volumes (files), you would also need to referen
 
 For example: `"VideoAudioOptions/Resolution:X"`
 
-The main Volume doesn't need to be referenced with a Volume name because if no Volume name is given, the program will assume you are referring to the main Volume.
+The main Volume **doesn't** need to be referenced with a Volume name because if **no** Volume name is given, the program will **assume** you are referring to the main Volume.
 
 ## What is the 'main volume'?
-The main Volume is one of the Volumes that does not to be referenced to. It is designed to make it quicker to reference different options as you do not need to reference the Volume name every time.
+The main Volume is one of the Volumes that does not to be referenced to. It is designed to make it **quicker** to reference different options as you do not need to reference the Volume name every time.
 
 Let's say you primarly use one Volume called 'GeneralOptions', which has a few dozen options, including one named 'Playtime'. If you were to set this volume as the main Volume, instead of typing `"GeneralOptions/Playtime"`, you can just type `"Playtime"`.
 
-By default, the main Volume is named 'Options' and is located at 'Application.persistentDataPath/Options.yml'.
+By default, the main Volume is named 'Options' and is located at '[Application.persistentDataPath](https://docs.unity3d.com/2019.3/Documentation/ScriptReference/Application-persistentDataPath.html)/Options.yml'.
 
 You can change which file is to be main Volume by changing the value of 'DefaultFileLocation'.
+
 You can also disable the main Volume entirely by setting 'enableDefaultFile' to false.
 
 ## What can Options do that Unity PlayerPrefs can't?
 Many things.
 1. Choose where your options are saved.
 2. Save and load options across multiple files.
-3. Store more data types (known to work: doubles, booleans, longs and dictionaries).
-4. Groups and groups within groups (technically dictionaries).
-5. Easier to edit (as it is YAML).
-6. Limitless number of options (well actually, it should be about 4 billion options per group).
+3. Store more data types _(known to work: doubles, booleans, longs and dictionaries)_.
+4. Groups and groups within groups _(technically dictionaries)_.
+5. Easier to edit _(as it is YAML)_.
+6. Limitless number of options _(well actually, it should be about 4 billion options per group)_.
 
 Just in case you didn't know, you can store Vectors as a dictionary, useful huh?
 
@@ -165,7 +166,7 @@ See Save.
 See Load.
 
 ## What can I name my options?
-Your options (and the name of the dictionaries/groups) can be named almost whatever you want, so it doesn't matter what your naming convention is. Just remember, they are strings.
+Your options (and the name of the dictionaries/groups) can be named **almost** whatever you want, so it doesn't matter what your naming convention is. Just remember, they are **strings**.
 
 Their names cannot include:
 * Colons (:) - as this is used to transverse dictionaries/groups.
@@ -187,3 +188,15 @@ Invalid names:
 "Master/Main Volume" - the program will think you are looking for an option named "Main Volume" in the "Master" Volume.
 "Master:Volume" - the program will think you are looking for an option named "Volume" in the "Master" dictionary/group.
 ```
+
+## What data types can I use?
+The **known** supported data types are:
+1. [Booleans](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/bool)
+2. [Integers](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/integral-numeric-types)
+3. [Floats](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types)
+4. [Doubles](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types)
+5. [Strings](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/reference-types#the-string-type)
+6. [Longs](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/integral-numeric-types)
+7. [Dictionaries](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=netcore-3.1)
+
+But the program actually treats every option as a **[dynamic](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/reference-types#the-dynamic-type)**, so there's a good chance that most other data types/objects also work (assuming it can be converted to YAML data types).
