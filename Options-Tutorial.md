@@ -8,6 +8,7 @@ Options.Load();
 // Currently the YAML file looks like this:
 // {}
 
+// Note, the above file will be stored at 'Application.persistentDataPath/Options.yml'.
 
 // If the "Username" option doesn't exist, creates it.
 // In this case, "Username" doesn't exist, so "Username" = "Polaris"
@@ -105,3 +106,39 @@ OptionsManager.Save();
 string username2 = OptionsManager.GetValue("Username", "Jeff");
 Debug.Log(username2);
 // Prints "Polaris" since the "Username" key already has a value ("Polaris").
+
+
+OptionsManager.Load("{Application.persistentDataPath}/Network Settings.yml");
+
+float ping = OptionsManager.GetValue("NetworkSettings/Max Ping", 90);
+OptionsManager.SetValue("NetworkSettings/Max Ping", 75);
+string serverRegion = OptionsManager.GetValue("NetworkSettings/Server Region", "EU");
+
+Debug.Log(ping);
+Debug.Log(serverRegion);
+// Prints:
+// 90
+// EU
+
+OptionsManager.SetValue("Audio:Master Volume", 0.6f);
+
+OptionsManager.Save();
+
+// Currently the main YAML file looks like this:
+// Username: Polaris
+// Developer Mode: false
+// Video:
+//   Resolution:
+//      X: 1920
+//      Y: 1080
+//      Refresh Rate: 60
+// Audio:
+//   Master Volume: 0.6
+// Player Level: 0
+// Skill Points: 0
+
+
+// Currently the Network Settings YAML file looks like this:
+// Max Ping: 75
+// Server Region: EU
+
