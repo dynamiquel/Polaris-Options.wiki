@@ -201,3 +201,21 @@ The **known** supported data types are:
 7. [Dictionaries](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=netcore-3.1)
 
 But the program actually treats every option as a **[dynamic](https://docs.microsoft.com/en-gb/dotnet/csharp/language-reference/builtin-types/reference-types#the-dynamic-type)**, so there's a good chance that most other data types/objects also work (assuming it can be converted to YAML data types).
+
+## Are there any developer tools?
+No. I was going to make some type of developer tool for the Options system, but I soon realised that it would have taken a long time to do, and wouldn't have been much more simplier than just editting the YAML file directly.
+
+## Does the Options system work on all platforms?
+It should do. It all depends on where you are choosing to save the Volume files. Unity's [Application.persistentDataPath](https://docs.unity3d.com/2019.3/Documentation/ScriptReference/Application-persistentDataPath.html) is the probably the best place to store your files as this directory is known to work on all platforms.
+
+## Does the Options system require third-party tools?
+Yes, [YamlDotNet](https://github.com/aaubry/YamlDotNet) is required to use this system.
+
+## What happens if my Unity version is different?
+It is possible that they will be issues when using Options with an older or newer version of Unity. To help combat this, this system is as close to .NET as possible; relying very little on Unity itself.
+
+If there are any issues, it should be trivial to fix as the only parts of the program that uses Unity are:
+1. The location of the default file/main Volume.
+2. Debug outputs.
+
+By just changing the two things above, you could even make Options work with CryEngine.
