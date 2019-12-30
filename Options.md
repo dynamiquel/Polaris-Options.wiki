@@ -127,7 +127,7 @@ Many things.
 3. Store more data types (known to work: doubles, booleans, longs and dictionaries).
 4. Groups and groups within groups (technically dictionaries).
 5. Easier to edit (as it is YAML).
-6. Limitless number of options (not really, but it's around 4 billion keys per group, which is enough?).
+6. Limitless number of options (well actually, it should be about 4 billion options per group).
 
 Just in case you didn't know, you can store Vectors as a dictionary, useful huh?
 
