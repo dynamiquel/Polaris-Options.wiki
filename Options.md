@@ -147,3 +147,18 @@ Vector3 v3 = new Vector3(v3Dict[X], v3Dict[Y], v3Dict[Z]);
 ```
 
 Or even make your own Dictionary to Vector3 function.
+
+## How do I create or update the value of an option?
+See SetValue.
+
+## How do I get the value of an option?
+See GetValue or TryGetValue.
+
+## How do I delete an option?
+See Delete.
+
+## How do I save the options to a file?
+See Save.
+
+## How do I load the options?
+See Load.
