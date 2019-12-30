@@ -253,3 +253,14 @@ Below is a list of things that Options was designed for:
 * Language
 * First or last time logged in
 * Most recently played game version
+
+## Why YAML?
+Short answer: I believe it's the best file format for something like this.
+
+Long answer:
+
+Options was originally inspired from Unreal's INI format; whiles working on Options, I soon realised that Unreal's INI format was limited and couldn't fufil the aims of Options.
+
+I then decided to move onto JSON since I knew JSON could do what the Options system was supposed to do. However, the JSON file was fairly messy and required too much additional code.
+
+I then decided to give YAML a go (first time using it), the text structure is cleaner, easier to understand and uses less lines than JSON whiles also providing similar functionality. It was an obvious choice.
