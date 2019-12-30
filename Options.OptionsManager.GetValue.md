@@ -41,3 +41,23 @@ double doubleValue = OptionsManager.GetValue<double>("Master Volume", 0.75); // 
 
 bool boolValid = OptionsManager.GetValue<bool>("Master Volume", true); // If value is present, will return false, else, true.
 ```
+
+Below shows how this method can be useful:
+
+```
+// Traditional way
+if (!OptionsManager.ContainsKey("Username"))
+{
+    OptionsManager.SetValue("Username", "Polaris");
+}
+
+string username = OptionsManager.GetValue("Username");
+
+Debug.Log(username)
+
+
+// Using this method
+string username = OptionsManager.GetValue("Username", "Polaris");
+
+Debug.Log(username);
+```
