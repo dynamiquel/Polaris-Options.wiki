@@ -3,6 +3,8 @@ Options is a subset of Polaris that allows developers to easily create, set and 
 
 It is designed to be a complete replacement for Unity PlayerPrefs that offers more features whiles being almost as easy to use.
 
+If you are coming from Unity PlayerPrefs, the syntax is very similar and you should feel at home. However, if you want to come out of your box, you can use Options to do much more (it just requires a bit of learning).
+
 Remember, this is designed for user options, therefore it's supposed to be super easy for the user to edit. Data is not serialised.
 
 ## Brief summary
@@ -117,3 +119,31 @@ By default, the main Volume is named 'Options' and is located at 'Application.pe
 
 You can change which file is to be main Volume by changing the value of 'DefaultFileLocation'.
 You can also disable the main Volume entirely by setting 'enableDefaultFile' to false.
+
+## What can Options do that Unity PlayerPrefs can't?
+Many things.
+1. Choose where your options are saved.
+2. Save and load options across multiple files.
+3. Store more data types (known to work: doubles, booleans, longs and dictionaries).
+4. Groups and groups within groups (technically dictionaries).
+5. Easier to edit (as it is YAML).
+
+Just in case you didn't know, you can store Vectors as a dictionary, useful huh?
+
+So instead of doing this:
+
+```
+float x = PlayerPrefs.GetFloat("Vector3ExampleX");
+float y = PlayerPrefs.GetFloat("Vector3ExampleY");
+float z = PlayerPrefs.GetFloat("Vector3ExampleZ");
+Vector3 v3 = new Vector3(x, y, z);
+```
+
+You can just get the dictionary directly and then convert it to a Unity.Vector3:
+
+```
+var v3Dict = OptionsManager.GetValue("Vector3")
+Vector3 v3 = new Vector3(v3Dict[X], v3Dict[Y], v3Dict[Z]);
+```
+
+Or even make your own Dictionary to Vector3 function.
