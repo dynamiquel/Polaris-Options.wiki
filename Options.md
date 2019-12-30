@@ -245,7 +245,7 @@ Below is a list of things that Options was designed for:
 * Video options
 * Audio options
 * Chat options
-* Network options
+* Network/multiplayer options
 * Keybinds
 * HUD options
 * Input/control options
@@ -264,3 +264,8 @@ Options was originally inspired from Unreal's INI format; whiles working on Opti
 I then decided to move onto JSON since I knew JSON could do what the Options system was supposed to do. However, the JSON file was fairly messy and required too much additional code.
 
 I then decided to give YAML a go (first time using it), the text structure is cleaner, easier to understand and uses less lines than JSON whiles also providing similar functionality. It was an obvious choice.
+
+## Do my Volume files need to have the .yml file extension?
+No. The file extension can be **whatever you want** (it can even be nothing). The `.yml` extension was chosen because it automatically tells the OS which app to open and the visual formatting to apply, making it **easier** for users to edit.
+
+For example, if you have [Visual Studio Code](https://code.visualstudio.com/) installed, when you double click the file ending in `.yml`, it will open the file in Visual Studio Code and automatically apply the YAML language mode.
