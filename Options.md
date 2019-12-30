@@ -1,3 +1,4 @@
+_This is my first attempt creating documentation, so it's probably pretty poor._
 # Introduction
 Options is a subset of Polaris that allows developers to easily **create**, **set** and **manage** user options within their game.
 
