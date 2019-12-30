@@ -157,7 +157,7 @@ See GetValue or TryGetValue.
 ## How do I delete an option?
 See Delete.
 
-## How do I save the options to a file?
+## How do I save the options?
 See Save.
 
 ## How do I load the options?
