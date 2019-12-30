@@ -230,7 +230,7 @@ Feel free to contribute your changes.
 Of course you can, the Options system uses the MIT licence.
 
 ## What about encryption?
-Like Unity PlayerPrefs, Options was designed to store user options/preferences (i.e: graphics settings, keybinds, mouse sensitivity). Since this type of data is supposed to be **easily edited** by the user, encryption was not considered during the design of this system.
+Like **[Unity PlayerPrefs](https://docs.unity3d.com/ScriptReference/PlayerPrefs.html)**, Options was designed to store user options/preferences (i.e: graphics settings, keybinds, mouse sensitivity). Since this type of data is supposed to be **easily edited** by the user, encryption was not considered during the design of this system.
 
 Currently, there is still **no** encryption support.
 
