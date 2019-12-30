@@ -34,8 +34,10 @@ This method does the exact same as the previous, except, if no value is found, t
 
 Assuming the "Master Volume" value is equal to 0.5f.
 
-`float value = OptionsManager.GetValue<float>("Master Volume", 0.75f); // If value is present, will return 0.5f, else, 0.75f.`
+```
+float value = OptionsManager.GetValue<float>("Master Volume", 0.75f); // If value is present, will return 0.5f, else, 0.75f.
 
-`double doubleValue = OptionsManager.GetValue<double>("Master Volume", 0.75); // If value is present, will return 0.5d, else, 0.75d.`
+double doubleValue = OptionsManager.GetValue<double>("Master Volume", 0.75); // If value is present, will return 0.5d, else, 0.75d.
 
-`bool boolValid = OptionsManager.GetValue<bool>("Master Volume", true); // If value is present, will return false, else, true.`
+bool boolValid = OptionsManager.GetValue<bool>("Master Volume", true); // If value is present, will return false, else, true.
+```
