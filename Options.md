@@ -1,0 +1,119 @@
+# Introduction
+Options is a subset of Polaris that allows developers to easily create, set and manage user options within their game.
+
+It is designed to be a complete replacement for Unity PlayerPrefs that offers more features whiles being almost as easy to use.
+
+Remember, this is designed for user options, therefore it's supposed to be super easy for the user to edit. Data is not serialised.
+
+## Brief summary
+1. Option files are read and converted to dictionaries within the OptionsManager.
+2. The options in the OptionsManager can be read, set and deleted.
+3. The options in the OptionsManager can then be saved back to their original files.
+
+
+## OptionsManager
+The OptionsManager is the class that you will be using to use Polaris.Options and contains the following public methods.
+
+1. GetValue
+2. TryGetValue 
+3. SetValue
+4. Delete
+5. DeleteAll
+6. Save
+7. Load
+8. ContainsKey
+
+# FAQ
+## How are the options saved?
+Options are split into Volumes (a Volume is essentially a file). By default, a main Volume is used and is located at 'Application.persistentDataPath/Options.yml'.
+
+When the OptionsManager.Save() method is called, every option is saved in their allocated Volume. If you are only using the default Volume, then all your options will be saved at: 'Application.persistentDataPath/Options.yml'.
+
+The file will be formatted as a YAML file as they are really easy to understand and edit, making it ideal for saving user options.
+
+The format may look something like this:
+```
+Video:
+  Resolution:
+    X: 3840
+    Y: 2160
+    R: 60
+Audio:
+  Master Volume: 0.75
+```
+
+## How are the options structured?
+Options are structured in a way that allows them to be stored across different files and allows them to be infinitely nested.
+
+What this means is that you can have a file called 'VideoAudioOptions.yml' soley for Video and Audio options, as well as a file called 'Keybinds.yml' that is for user keybinds.
+
+Every file is converted to a Volume. The program will name the Volume as the filename without the extension, and store its file path so it can be saved later.
+
+For example, if we had a file located at 'Documents/GameName/VideoAudioOptions.yml', a Volume named 'VideoAudioOptions' will be created and will store the path 'Documents/GameName/VideoAudioOptions.yml'.
+
+By default, a main Volume named 'Options' will be located at 'Application.persistentDataPath/Options.yml'. If you intend only to use this main Volume, you don't need to worry about how Volumes work or how the program saves your options among different files.
+
+Volumes can contain the following known supported data types:
+1. Booleans
+2. Integers
+3. Floats
+4. Doubles
+5. Strings
+6. Dictionaries.
+
+So the YAML file could look something like this:
+```
+Username: Polaris
+Developer Mode: false
+Video:
+  Resolution X: 3840
+  Resolution Y: 2160
+  Refresh Rate: 60
+  Quality: 2
+Audio:
+  Master Volume: 0.75
+```
+
+But even better, the dictionaries also support dictionaries, so you can have infinite groupings.
+```
+Username: Polaris
+Developer Mode: false
+Video:
+  Resolution:
+    X: 3840
+    Y: 2160
+    R: 60
+  Quality: 2
+Audio:
+  Master Volume: 0.75
+```
+
+## How do I reference an option?
+You reference options using the 'Key' structure.
+
+At the most basic level, if you wanted to reference the 'Master Volume' option, you would use the following Key
+`"Master Volume"`. Just like how you would with Unity's PlayerPrefs.
+
+However, if you wish to reference an option that is inside a dictionary/group, you will need to reference the dictionary key as well as the option key, using the `:` symbol as a seperator.
+
+For example: `"Resolution:X"`.
+
+For dictionaries in dictionaries, you would apply the same concept.
+
+For example: `"Video:Resolution:X"`
+
+Now, if you were to use multiple Volumes (files), you would also need to reference the Volume name. This is very similar to how you would reference a dictionary/group, except instead of using a `:` as the seperator, you would use a `/`.
+
+For example: `"VideoAudioOptions/Resolution:X"`
+
+The main Volume doesn't need to be referenced with a Volume name because if no Volume name is given, the program will assume you are referring to the main Volume.
+
+## What is the 'main volume'?
+The main Volume is one of the Volumes that does not to be referenced to. It is designed to make it quicker to reference different options as you do not need to reference the Volume name every time.
+
+Let's say you primarly use one Volume called 'GeneralOptions', which has a few dozen options, including one named 'Playtime'. If you were to set this volume as the main Volume, instead of typing `"GeneralOptions/Playtime"`, you can just type `"Playtime"`.
+
+By default, the main Volume is named 'Options' and is located at 'Application.persistentDataPath/Options.yml'.
+
+You can change which file is to be main Volume by changing the value of 'DefaultFileLocation'.
+You can also disable the main Volume entirely by setting 'enableDefaultFile' to false.
