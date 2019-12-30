@@ -1,5 +1,7 @@
 This page will contain a detailed example of a program using the Options system.
 
+_Just in case you didn't understand my documentation._
+
 ```
 // Loads the default file (main volume).
 // In this case, since it doesn't yet exist, it will create an empty file and load it.
