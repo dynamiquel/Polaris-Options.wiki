@@ -162,3 +162,27 @@ See Save.
 
 ## How do I load the options?
 See Load.
+
+## What can I name my options?
+Your options (and the name of the dictionaries/groups) can be named almost whatever you want. Just remember, they are strings.
+
+Their names cannot include:
+* Colons (:) - as this is used to transverse dictionaries/groups.
+* Forward slash (/) - as this is used to define a Volume.
+
+Valid names:
+
+```
+"MasterVolume"
+"masterVolume"
+"Master_Volume"
+"Master Volume"
+"Master _ Volume "
+```
+
+Invalid names:
+
+```
+"Master/Main Volume" - the program will think you are looking for an option named "Main Volume" in the "Master" Volume.
+"Master:Volume" - the program will think you are looking for an option named "Volume" in the "Master" dictionary/group.
+```
