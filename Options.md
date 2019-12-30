@@ -228,3 +228,10 @@ Feel free to contribute your changes.
 
 ## Can I use this in my game?
 Of course you can, the Options system uses the MIT licence.
+
+## What about encryption?
+Like Unity PlayerPrefs, Options was designed to store user options/preferences (i.e: graphics settings, keybinds, mouse sensitivity). Since this type of data is supposed to be **easily edited** by the user, encryption was not considered during the design of this system.
+
+Currently, there is still **no** encryption support.
+
+We recommend you to use **[BinaryFormatter](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.serialization.formatters.binary.binaryformatter?redirectedfrom=MSDN&view=netcore-3.1)** to save data that you don't wish the user to edit, such as save game progress.
