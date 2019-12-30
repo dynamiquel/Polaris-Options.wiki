@@ -142,7 +142,7 @@ Vector3 v3 = new Vector3(x, y, z);
 You can just get the dictionary directly and then convert it to a Unity.Vector3:
 
 ```
-var v3Dict = OptionsManager.GetValue("Vector3")
+var v3Dict = OptionsManager.GetValue("Vector3Example")
 Vector3 v3 = new Vector3(v3Dict[X], v3Dict[Y], v3Dict[Z]);
 ```
 
