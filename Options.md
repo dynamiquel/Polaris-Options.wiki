@@ -212,7 +212,7 @@ It should do. It all depends on where you are choosing to save the Volume files.
 Yes, [YamlDotNet](https://github.com/aaubry/YamlDotNet) is required to use this system.
 
 ## What happens if my Unity version is different?
-It is possible that they will be issues when using Options with an older or newer version of Unity. To help combat this, this system is as close to .NET as possible; relying very little on Unity itself.
+It is possible that they will be issues when using Options with an older or newer version of Unity. To help combat this, this system is as close to .NET (Core) as possible; relying very little on Unity itself.
 
 If there are any issues, it should be trivial to fix as the only parts of the program that uses Unity are:
 1. The location of the default file/main Volume.
