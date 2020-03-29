@@ -1,4 +1,9 @@
 _This is my first attempt creating documentation, so it's probably pretty poor._
+
+_Many parts of this documentation was written before I merged Polaris Options with Polaris IO (when Polaris Options serialised and deserialsed YAML soley with YamlDotNet). So you'll probably notice a lot of YAML references :)_ 
+
+_All future development will focus on YAML within Polaris IO. However, I'll keep it extensible enough to work with any YAML-like serialiser/deserialiser (such as JSON and XML)._
+
 # Introduction
 Options is a subset of Polaris that allows developers to easily **create**, **set** and **manage** user options within their game.
 
